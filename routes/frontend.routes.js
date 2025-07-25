@@ -1,0 +1,13 @@
+const express=require('express');
+const router=express.Router();
+const {index,category,singleArticle,search,author,singleComment}=require('../controllers/frontend.controller');
+
+// frond end routes
+router.get('/',index);
+router.get('/category/:name',category);
+router.get('/singleArticle/:id',singleArticle);
+router.get('/search',search);
+router.get('/author/:name',author);
+router.get('/singleComment/:id',singleComment);
+
+module.exports=router;
