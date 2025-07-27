@@ -21,9 +21,13 @@ const categorySchema = new mongoose.Schema({
     }
 });
 
+// Automatically generate slug from name
 categorySchema.pre('save', function(next) {
     this.slug = slugify(this.name, { lower: true });
     next();
 });
 
-module.exports = mongoose.model('Category', categorySchema);
+// ✅ Safe model definition: check if model already exists
+const Category = mongoose.models.Category || mongoose.model('Category', categorySchema);
+
+module.exports = Category;

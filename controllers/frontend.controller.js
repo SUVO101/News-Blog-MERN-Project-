@@ -5,27 +5,27 @@ const CategoryModel = require('../models/Category.model');
 
 
 const index= async(req,res)=>{
-    
+    res.render('index');
 }
 
 const category= async(req,res)=>{
-    
+     res.render('category');
 }
 
 const singleArticle= async(req,res)=>{
-    
+     res.render('single');
 }
 
 const search= async(req,res)=>{
-    
+     res.render('search');
 }
 
 const author= async(req,res)=>{
-    
+     res.render('author');
 }
 
 const singleComment= async(req,res)=>{
-    
+     res.render('single');
 }
 
 module.exports={

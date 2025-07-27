@@ -11,3 +11,6 @@ router.get('/author/:name',author);
 router.get('/singleComment/:id',singleComment);
 
 module.exports=router;
+
+// ------------------------- my observation ------------------------
+// router.get('/singleArticle/:id',singleArticle); if a route contains : then it is dynamic so page do not support styles
