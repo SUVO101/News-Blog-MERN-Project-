@@ -11,7 +11,10 @@ const frontendRoutes = require('./routes/frontend.routes');
 const adminRoutes = require('./routes/admin.routes');
 
 
+// session middleware before flash
+app.use(session({ secret: 'secret', resave: false, saveUninitialized: true }));
 
+app.use(flash());
 
 
 // Connect to MongoDB

@@ -1,7 +1,9 @@
 const UserModel = require('../models/User.model');
 
 const loginPage=async(req,res)=>{
-   res.render('admin/login');
+   res.render('admin/login',{
+       layout:false
+   });
 }
 
 const adminLogin=async(req,res)=>{
@@ -14,7 +16,9 @@ const logout=async(req,res)=>{
 
 
 const allUser=async(req,res)=>{
-   res.render('admin/users/');
+    const users = await UserModel.find();
+    //res.json(users);
+   res.render('admin/users',{users , messages: req.flash() });
 }
 
 const adduserPage=async(req,res)=>{
@@ -22,18 +26,51 @@ const adduserPage=async(req,res)=>{
 }
 
 const adduser=async(req,res)=>{
-
+    const user = new UserModel(req.body);
+    await user.save();
+    req.flash('success', 'User added successfully');
+    res.redirect('/admin/users');
 }
 
 const updateUserPage=async(req,res)=>{
-    res.render('admin/users/update');
+    const user = await UserModel.findById(req.params.id);
+     if(!user){
+        req.flash('error', 'User not found , due to Invalid ID !');
+        return res.redirect('/admin/users');
+    }
+    res.render('admin/users/update',{user});
 }
 
 const updateUser=async(req,res)=>{
-
+    try {
+        const user = await UserModel.findById(req.params.id);
+        if(!user){
+            req.flash('error', 'User not found , due to Invalid ID !');
+            return res.redirect('/admin/users');
+        }
+        req.body.username=req.body.username||user.username;
+        req.body.fullname=req.body.fullname||user.fullname;
+        req.body.password=req.body.password||user.password;
+        req.body.role=req.body.role||user.role;
+        user.set(req.body);
+        await user.save();
+        req.flash('success', 'User updated successfully');
+        res.redirect('/admin/users');
+    } catch (error) {
+        req.flash('error', 'Something went wrong !');
+        return res.redirect('/admin/users');
+    }
 }
 
 const deleteUser=async(req,res)=>{
+    const deleteUser = await UserModel.findByIdAndDelete(req.params.id);
+    if(!deleteUser){
+        req.flash('error', 'User not deleted, due to Invalid ID !');
+        return res.redirect('/admin/users');
+    }
+   // res.redirect('/admin/users',{message:'User deleted successfully'});
+   req.flash('success', 'User deleted successfully');
+   res.redirect('/admin/users');
 
 }
 
