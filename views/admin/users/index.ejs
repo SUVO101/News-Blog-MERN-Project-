@@ -51,9 +51,18 @@
         {title:"Role", field:"role", editor:"input",headerFilter:"list", headerFilterParams:{valuesLookup:true, clearable:true}},
         {title:"Edit", formatter:function(cell, formatterParams, onRendered){
           return `<a class='btn btn-success' href='/admin/update-user/${cell.getData()._id}'><i class='fa fa-edit'></i> edit</a>
-                  <a class='btn btn-danger' href='/admin/delete-user/${cell.getData()._id}'><i class='fa fa-trash'></i> delete</a>`;
+                  <a class='btn btn-danger' onclick="deleteUser('${cell.getData()._id}')" ><i class='fa fa-trash'></i> delete</a>`;
+                  // href='/admin/delete-user/${cell.getData()._id}'
         }},
   
     ],
 });
+
+function deleteUser(id){
+  if(!confirm("Are you sure you want to delete this user?")){
+    return;
+  }
+  window.location.href="/admin/delete-user/"+id;
+}
+
   </script>

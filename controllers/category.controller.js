@@ -1,7 +1,14 @@
+const { default: slugify } = require('slugify');
 const categoryModel=require('../models/Category.model');
 
 const allCategory=async(req,res)=>{
-    res.render('admin/category/');
+    try {
+        const all_category=await categoryModel.find();
+         
+         res.render('admin/category/',{all_category,messages: req.flash() });
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 const addCategoryPage=async(req,res)=>{
@@ -9,19 +16,65 @@ const addCategoryPage=async(req,res)=>{
 }
 
 const addCategory=async(req,res)=>{
-    
+    try {
+        const category=await categoryModel.create(req.body);
+        if(!category){
+            //return res.status(400).send({message:'Category not created',error:'Invalid request'});
+            req.flash('error', 'Category not added.');
+            return res.redirect('/admin/categories');
+        }
+        //res.json({message:'Category added successfully'});
+        req.flash('success', 'Category added successfully');
+        res.redirect('/admin/categories');
+    } catch (error) {
+          res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 const updateCategoryPage=async(req,res)=>{
-    res.render('admin/category/update');
+    try {
+        const category=await categoryModel.findById(req.params.id);
+        if(!category){
+            req.flash('error', 'Category not found.');
+            return res.redirect('/admin/categories');
+        }
+        //res.json(category)
+        res.render('admin/category/update',{category});
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 const updateCategory=async(req,res)=>{
-    
+    try {
+        const category=await categoryModel.findByIdAndUpdate(req.params.id,{
+            name:req.body.name,
+            description:req.body.description,
+            slug:slugify(req.body.name, { lower: true }),
+        });
+        if(!category){
+            req.flash('error', 'Category not found.');
+            return res.redirect('/admin/category/update',{category:req.body});
+        }
+        req.flash('success', 'Category updated successfully.');
+        res.redirect('/admin/categories');
+    } catch (error) {
+         res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 const deleteCategory=async(req,res)=>{
-    
+    try {
+        const category=await categoryModel.findByIdAndDelete(req.params.id);
+        if(!category){
+            req.flash('error', 'Category not found.');
+            return res.redirect('/admin/categories');
+        }
+        req.flash('success', 'Category deleted successfully.');
+        res.redirect('/admin/categories');
+    } catch (error) {
+         res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 module.exports={allCategory,addCategoryPage,addCategory,updateCategoryPage,updateCategory,deleteCategory};
