@@ -2,6 +2,7 @@ const UserModel = require('../models/User.model');
 const bcrypt = require('bcryptjs');
 const jwt=require('jsonwebtoken');
 const env=require('dotenv').config();
+const NewsModel = require('../models/News.model');
 
 
 const loginPage=async(req,res)=>{
@@ -97,11 +98,17 @@ const updateUser=async(req,res)=>{
 }
 
 const deleteUser=async(req,res)=>{
-    const deleteUser = await UserModel.findByIdAndDelete(req.params.id);
+    const deleteUser = await UserModel.findById(req.params.id);
     if(!deleteUser){
         req.flash('error', 'User not deleted, due to Invalid ID !');
         return res.redirect('/admin/users');
     }
+    const user_linked_with_article=await NewsModel.findOne({author:deleteUser._id});
+        if(user_linked_with_article){
+            req.flash('error', 'User not deleted, due to article linked with this user.');
+            return res.redirect('/admin/users');
+        }
+    await deleteUser.deleteOne();
    // res.redirect('/admin/users',{message:'User deleted successfully'});
    req.flash('success', 'User deleted successfully');
    res.redirect('/admin/users');

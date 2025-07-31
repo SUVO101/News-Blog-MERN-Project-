@@ -9,12 +9,12 @@ const dashboard=async(req,res)=>{
         if(req.user_role!=='admin'){
             const countPost=await NewsModel.countDocuments({author:req.user_id});
             const countCategory=await CategoryModel.countDocuments();
-            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory});
+            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,fullname: req.user_fullname});
         }else{
             const countUser=await UserModel.countDocuments();
             const countPost=await NewsModel.countDocuments();
             const countCategory=await CategoryModel.countDocuments();
-            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,countUser});
+            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,countUser,fullname: req.user_fullname});
         }
         
         //res.json({countUser,countPost,countCategory});

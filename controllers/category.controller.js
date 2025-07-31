@@ -1,6 +1,6 @@
 const { default: slugify } = require('slugify');
 const categoryModel=require('../models/Category.model');
-
+const NewsModel=require('../models/News.model');
 const allCategory=async(req,res)=>{
     try {
         const all_category=await categoryModel.find();
@@ -65,11 +65,17 @@ const updateCategory=async(req,res)=>{
 
 const deleteCategory=async(req,res)=>{
     try {
-        const category=await categoryModel.findByIdAndDelete(req.params.id);
+        const category=await categoryModel.findById(req.params.id);
         if(!category){
             req.flash('error', 'Category not found.');
             return res.redirect('/admin/categories');
         }
+        const category_linked_with_article=await NewsModel.findOne({category:category._id});
+        if(category_linked_with_article){
+            req.flash('error', 'Category not deleted, due to article linked with this category.');
+            return res.redirect('/admin/categories');
+        }
+        await category.deleteOne();
         req.flash('success', 'Category deleted successfully.');
         res.redirect('/admin/categories');
     } catch (error) {
