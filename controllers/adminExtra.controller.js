@@ -1,5 +1,5 @@
 const dashboard=async(req,res)=>{
-    res.render('admin/dashboard');
+    res.render('admin/dashboard',{role: req.user_role});
 }
 
 const settings=async(req,res)=>{

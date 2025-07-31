@@ -5,14 +5,14 @@ const allCategory=async(req,res)=>{
     try {
         const all_category=await categoryModel.find();
          
-         res.render('admin/category/',{all_category,messages: req.flash() });
+         res.render('admin/category/',{all_category,messages: req.flash(),role: req.user_role });
     } catch (error) {
         res.status(500).send({message:'Server Error',error:error.message});
     }
 }
 
 const addCategoryPage=async(req,res)=>{
-    res.render('admin/category/create');
+    res.render('admin/category/create',{role: req.user_role});
 }
 
 const addCategory=async(req,res)=>{
@@ -39,7 +39,7 @@ const updateCategoryPage=async(req,res)=>{
             return res.redirect('/admin/categories');
         }
         //res.json(category)
-        res.render('admin/category/update',{category});
+        res.render('admin/category/update',{category,role: req.user_role});
     } catch (error) {
         res.status(500).send({message:'Server Error',error:error.message});
     }

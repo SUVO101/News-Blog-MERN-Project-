@@ -12,30 +12,34 @@ const loginPage=async(req,res)=>{
 }
 
 const adminLogin=async(req,res)=>{
-    const {username,password}=req.body;
-    const user=await UserModel.findOne({username});
-    if(!user){
-        req.flash('error', 'Invalid username!');
-        return res.redirect('/admin/');
-    }
-    const isValidPassword=await bcrypt.compare(password,user.password);
-    if(!isValidPassword){
-        req.flash('error', 'Invalid password!');
-        return res.redirect('/admin/');
-    }
-    // create a jwt token
-    const jwtData={
-        id:user._id,
-        fullname:user.fullname,
-        role:user.role
-    }
-    const token=jwt.sign(jwtData ,process.env.JWT_SECRET, {expiresIn:'1h'});
+    try {
+        const {username,password}=req.body;
+        const user=await UserModel.findOne({username});
+        if(!user){
+            req.flash('error', 'Invalid username!');
+            return res.redirect('/admin/');
+        }
+        const isValidPassword=await bcrypt.compare(password,user.password);
+        if(!isValidPassword){
+            req.flash('error', 'Invalid password!');
+            return res.redirect('/admin/');
+        }
+        // create a jwt token
+        const jwtData={
+            id:user._id,
+            fullname:user.fullname,
+            role:user.role
+        }
+        const token=jwt.sign(jwtData ,process.env.JWT_SECRET, {expiresIn:'1h'});
 
-    // store the information in the cookie
-    res.cookie('token',token,{maxAge:60*60*1000,httpOnly:true});
+        // store the information in the cookie
+        res.cookie('token',token,{maxAge:60*60*1000,httpOnly:true});
 
-    // redirect to dashboard page
-    res.redirect('/admin/dashboard');
+        // redirect to dashboard page
+        res.redirect('/admin/dashboard');
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
     
 }
 
@@ -48,11 +52,11 @@ const logout=async(req,res)=>{
 const allUser=async(req,res)=>{
     const users = await UserModel.find();
     //res.json(users);
-   res.render('admin/users',{users , messages: req.flash() });
+    res.render('admin/users',{users , messages: req.flash() ,role: req.user_role});
 }
 
 const adduserPage=async(req,res)=>{
-    res.render('admin/users/create');
+    res.render('admin/users/create',{role: req.user_role});
 }
 
 const adduser=async(req,res)=>{
@@ -68,7 +72,7 @@ const updateUserPage=async(req,res)=>{
         req.flash('error', 'User not found , due to Invalid ID !');
         return res.redirect('/admin/users');
     }
-    res.render('admin/users/update',{user});
+    res.render('admin/users/update',{user,role: req.user_role});
 }
 
 const updateUser=async(req,res)=>{

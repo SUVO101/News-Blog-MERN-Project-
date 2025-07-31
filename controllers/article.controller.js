@@ -7,7 +7,7 @@ const allArticle = async (req, res) => {
         const articles = await ArticleModel.find().
         populate('category','name').
         populate('author','fullname');
-        res.render('admin/articles/index',{articles , messages: req.flash() });
+        res.render('admin/articles/index',{articles , messages: req.flash(),role: req.user_role });
         //res.json(articles);
     } catch (error) {
         res.staus(500).send({message:'Server Error',error:error.message});
@@ -18,7 +18,7 @@ const addArticlePage = async (req, res) => {
     try {
         const category=await CategoryModel.find();
         //res.json(category);
-        res.render('admin/articles/create',{category});
+        res.render('admin/articles/create',{category,role: req.user_role});
     } catch (error) {
         res.staus(500).send({message:'Server Error',error:error.message});
     }
@@ -56,7 +56,7 @@ const updateArticlePage = async (req, res) => {
             req.flash('error', 'Article not found.');
             return res.redirect('/admin/articles');
         }
-        res.render('admin/articles/update',{article,category});
+        res.render('admin/articles/update',{article,category,role: req.user_role});
     } catch (error) {
         res.status(500).send({message:'Server Error',error:error.message});
     }
