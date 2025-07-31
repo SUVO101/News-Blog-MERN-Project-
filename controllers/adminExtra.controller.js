@@ -1,8 +1,27 @@
 const settingsModel=require('../models/Settings.model');
 const fs=require('fs');
+const NewsModel=require('../models/News.model');
+const UserModel=require('../models/User.model');
+const CategoryModel=require('../models/Category.model');
 
 const dashboard=async(req,res)=>{
-    res.render('admin/dashboard',{role: req.user_role});
+    try {
+        if(req.user_role!=='admin'){
+            const countPost=await NewsModel.countDocuments({author:req.user_id});
+            const countCategory=await CategoryModel.countDocuments();
+            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory});
+        }else{
+            const countUser=await UserModel.countDocuments();
+            const countPost=await NewsModel.countDocuments();
+            const countCategory=await CategoryModel.countDocuments();
+            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,countUser});
+        }
+        
+        //res.json({countUser,countPost,countCategory});
+        //res.render('admin/dashboard',{role: req.user_role});
+    } catch (error) {
+       res.status(500).send({message:'Server Error',error:error.message}); 
+    }
 }
 
 const settings=async(req,res)=>{
