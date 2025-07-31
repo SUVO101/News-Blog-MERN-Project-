@@ -4,13 +4,23 @@ const fs=require('fs');
 
 const allArticle = async (req, res) => {
     try {
-        const articles = await ArticleModel.find().
-        populate('category','name').
-        populate('author','fullname');
+        let articles;
+        if(req.user_role=='admin'){
+            articles = await ArticleModel.find().
+            populate('category','name').
+            populate('author','fullname');
+        }else{
+            articles = await ArticleModel.find({
+                author:req.user_id
+            }).
+            populate('category','name').
+            populate('author','fullname');
+        }
+        
         res.render('admin/articles/index',{articles , messages: req.flash(),role: req.user_role });
         //res.json(articles);
     } catch (error) {
-        res.staus(500).send({message:'Server Error',error:error.message});
+        res.status(500).send({message:'Server Error',error:error.message});
     }
 }
 
