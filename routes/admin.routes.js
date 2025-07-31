@@ -9,7 +9,7 @@ const {allArticle,addArticlePage,addArticle,updateArticlePage,updateArticle,dele
 // category controller
 const {allCategory,addCategoryPage,addCategory,updateCategoryPage,updateCategory,deleteCategory}=require('../controllers/category.controller');
 // login logout controller
-const {dashboard,settings}=require('../controllers/adminExtra.controller');
+const {dashboard,settings,addSettings}=require('../controllers/adminExtra.controller');
 
 // multer middleware
 const upload = require('../middlewares/multer.middleware');
@@ -26,6 +26,7 @@ router.get('/logout', logout);
 router.post('/login', adminLogin);
 router.get('/dashboard',isLogin , dashboard);
 router.get('/settings',isLogin , settings);
+router.post('/settings',isLogin ,upload.single('website_logo'), addSettings);
 
 // user CRUD routes
 router.get('/users', isLogin , allUser);
@@ -52,7 +53,7 @@ router.post('/update-article/:id',isLogin ,upload.single('article_image'), updat
 router.get('/delete-article/:id',isLogin , deleteArticle);
 
 // comments routes
-router.get('/comments', allComment);
+router.get('/comments', isLogin,allComment);
 
 // testing flash
 // router.get('/test-flush', (req,res)=>{

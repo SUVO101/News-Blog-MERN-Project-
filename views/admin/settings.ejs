@@ -1,0 +1,46 @@
+<div id="admin-content">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-12">
+                <h1 class="admin-heading"><i class="fa fa-cog"></i> Settings</h1>
+              </div>
+              <div class="col-md-6 mx-auto">
+                  <div class="card">
+                    <h5 class="card-header">Settings</h5>
+                    <div class="card-body">
+                        <% if (messages && messages.success && messages.success.length > 0) { %>
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= messages.success[0] %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                <% } %>
+
+                <% if (messages && messages.error && messages.error.length > 0) { %>
+                   <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= messages.error[0] %>
+                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                <% } %>
+                      <form action="/admin/settings" method="POST" enctype="multipart/form-data">
+                          <div class="mb-3">
+                              <label for="article_title" class="form-label">Website Title</label>
+                              <input type="text" name="website_title" class="form-control" autocomplete="off" required="" value="<%= typeof settings.website_title != 'undefined' ? settings.website_title : '' %>">
+                          </div>
+                          <div class="mb-3">
+                            <img src="<%= typeof settings.website_title !== 'undefined' ? '/uploads/'+settings.website_logo : 'https://placehold.co/300x150?text=Website%20Logo' %>" alt="" class="w-25 border border-primary rounded mb-3"><br>
+                              <label for="website_logo" class="form-label">Upload Logo</label>
+                              <input type="file" name="website_logo" class="form-control">
+                          </div>
+                          <div class="mb-3">
+                              <label for="footer_description" class="form-label">Footer Description</label>
+                              <input type="text" name="website_footer" class="form-control" autocomplete="off" required="" value="<%= typeof settings.website_footer !== 'undefined' ? settings.website_footer : '' %>">
+                          </div>
+                          
+                          <input type="submit" name="submit" class="btn btn-primary" value="Save" required="">
+                      </form>
+                    </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
