@@ -5,6 +5,7 @@ const flash = require('connect-flash');
 const path = require('path');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv').config();
+const cookieParser = require('cookie-parser');
 const ejsLayouts = require('express-ejs-layouts');
 const connectDB = require('./database/db');
 const frontendRoutes = require('./routes/frontend.routes');
@@ -16,7 +17,7 @@ app.use(session({ secret: 'secret', resave: false, saveUninitialized: true }));
 
 app.use(flash());
 
-
+app.use(cookieParser());
 // Connect to MongoDB
 connectDB();
 

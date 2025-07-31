@@ -1,17 +1,47 @@
 const UserModel = require('../models/User.model');
+const bcrypt = require('bcryptjs');
+const jwt=require('jsonwebtoken');
+const env=require('dotenv').config();
+
 
 const loginPage=async(req,res)=>{
    res.render('admin/login',{
-       layout:false
+       layout:false,
+       messages: req.flash()
    });
 }
 
 const adminLogin=async(req,res)=>{
+    const {username,password}=req.body;
+    const user=await UserModel.findOne({username});
+    if(!user){
+        req.flash('error', 'Invalid username!');
+        return res.redirect('/admin/');
+    }
+    const isValidPassword=await bcrypt.compare(password,user.password);
+    if(!isValidPassword){
+        req.flash('error', 'Invalid password!');
+        return res.redirect('/admin/');
+    }
+    // create a jwt token
+    const jwtData={
+        id:user._id,
+        fullname:user.fullname,
+        role:user.role
+    }
+    const token=jwt.sign(jwtData ,process.env.JWT_SECRET, {expiresIn:'1h'});
 
+    // store the information in the cookie
+    res.cookie('token',token,{maxAge:60*60*1000,httpOnly:true});
+
+    // redirect to dashboard page
+    res.redirect('/admin/dashboard');
+    
 }
 
 const logout=async(req,res)=>{
-
+    res.clearCookie('token');
+    res.redirect('/admin/');
 }
 
 

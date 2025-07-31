@@ -9,26 +9,35 @@
             <h5 class="card-header">Add New Article</h5>
             <div class="card-body">
               <!-- Form -->
-              <form action="" method="POST" enctype="multipart/form-data">
+              <form action="/admin/add-article" method="POST" enctype="multipart/form-data">
+                
                 <div class="mb-3">
                     <label for="article_title" class="form-label">Title</label>
                     <input type="text" name="title" id="article_title" class="form-control" autocomplete="off" required>
                 </div>
+
                 <div class="mb-3">
                     <label for="summernote" class="form-label">Description</label>
-                    <textarea name="content" id="summernote" class="form-control" rows="5"  required></textarea>
+                    <textarea name="content" id="summernote" required></textarea>
                 </div>
+
                 <div class="mb-3">
                     <label for="article_category" class="form-label">Category</label>
                     <select name="category" id="article_category" class="form-control">
-                        <option value="" selected> Select Category</option>
+                        <option  selected disabled > Select Category </option>
+                        <% category.forEach((single_category) => { %>
+                            <option value="<%= single_category._id %>" ><%= single_category.name %></option>
+                        <% }); %>
                     </select>
                 </div>
+
                 <div class="mb-3">
                     <label for="article_image" class="form-label">Article image</label>
-                    <input type="file" name="image" id="article_image" class="form-control" required>
+                    <input type="file" name="article_image" id="article_image" class="form-control">
                 </div>
+
                 <input type="submit" name="submit" class="btn btn-primary" value="Save" required />
+
               </form>
               <!--/Form -->
             </div>
@@ -37,3 +46,20 @@
       </div>
     </div>
   </div>
+
+<%- contentFor('summernoteEditor_js') %>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.js"></script>
+<script>
+     $(document).ready(function() {
+        $('#summernote').summernote({
+        placeholder: 'Hello Bootstrap 5',
+        tabsize: 2,
+        height: 100
+      });
+     })
+</script>
+
+<%- contentFor('summernoteEditor_css') %>
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.css" rel="stylesheet">

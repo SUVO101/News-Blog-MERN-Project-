@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/css/font-awesome.css">
     <!-- Custom stlylesheet -->
     <link rel="stylesheet" href="/css/style.css">
+    <%- typeof summernoteEditor_css=='undefined' ? '' : summernoteEditor_css %>
   </head>
   <body>
     <!-- HEADER -->
@@ -27,7 +28,7 @@
               <!-- /LOGO -->
                 <!-- LOGO-Out -->
               <div class="col-md-2">
-                <a href="logout.html" class="admin-logout">
+                <a href="/admin/logout" class="admin-logout">
                   <i class="fa fa-sign-out"></i> logout
                 </a>
               </div>
@@ -43,10 +44,10 @@
           <div class="col-md-12">
             <ul class="admin-menu">
               <li>
-                <a href="dashboard.html">Home</a>
+                <a href="/admin/dashboard">Home</a>
               </li>
               <li>
-                <a href="article.html">Article</a>
+                <a href="/admin/articles">Article</a>
               </li>
               <li>
                 <a href="/admin/categories">Category</a>
@@ -55,10 +56,10 @@
                 <a href="/admin/users">Users</a>
               </li>
               <li>
-                <a href="comments.html">Comments</a>
+                <a href="/admin/comments">Comments</a>
               </li>
               <li>
-                <a href="settings.html">Settings</a>
+                <a href="/admin/settings">Settings</a>
               </li>
             </ul>
           </div>
@@ -82,6 +83,9 @@
     </div>
     <!-- /Footer -->
      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+     <!-- custom script file -->
      <%- typeof datatable!='undefined' ? datatable : '' %>
+     <%- typeof summernoteEditor_js!='undefined' ? summernoteEditor_js : '' %>
 </body>
 </html>

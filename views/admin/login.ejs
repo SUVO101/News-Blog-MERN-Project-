@@ -19,7 +19,7 @@
                             <h3 class="text-center">Admin Login</h3>
                         </div>
                         <div class="card-body">
-                          <form action="" method="POST">
+                          <form action="/admin/login" method="POST">
                             <div class="mb-3">
                                 <label class="form-label">Username</label>
                                 <input type="text" class="form-control" name="username" required="">
@@ -32,6 +32,12 @@
                                 <button type="submit" class="btn btn-primary">Login</button>
                             </div>
                           </form>
+                          <% if (messages && messages.error && messages.error.length > 0) { %>
+                                <div class="mt-2 mb-2 alert alert-danger alert-dismissible fade show" role="alert">
+                                    <%= messages.error[0] %>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                        <% } %>
                         </div>
                     </div>
                 </div>
