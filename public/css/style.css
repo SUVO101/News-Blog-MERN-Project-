@@ -353,7 +353,7 @@ border: 3px solid var(--main-color);
 }
 
 #main-content .single-post img.single-feature-image{
-  width: 70%;
+  width: 100%;
   margin: 0 auto 20px;
   display: block;
   border: 3px solid #e7e7e7;

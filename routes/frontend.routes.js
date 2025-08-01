@@ -1,7 +1,9 @@
 const express=require('express');
 const router=express.Router();
 const {index,category,singleArticle,search,author,singleComment}=require('../controllers/frontend.controller');
+const {fetchFrontendSidebar,fetchFrontendCategory}=require('../middlewares/fetchFrontendSidebar.middleware');
 
+router.use(fetchFrontendSidebar,fetchFrontendCategory);
 // frond end routes
 router.get('/',index);
 router.get('/category/:name',category);
