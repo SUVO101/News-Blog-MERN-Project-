@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-
+const moment=require('moment');
 
 const commentSchema = new mongoose.Schema({
     name: {
@@ -15,7 +15,7 @@ const commentSchema = new mongoose.Schema({
         ref: 'News',
         required: true,
     },
-    content:{
+    comment:{
         type: String,
         required: true
     },
@@ -31,6 +31,19 @@ const commentSchema = new mongoose.Schema({
     }
 
 });
+
+commentSchema.virtual('createdAtFormatted').get(function() {
+  return moment(this.createdAt).fromNow();
+});
+commentSchema.set('toJSON',
+     {  virtuals: true,
+        transform: function(doc, ret) {
+        delete ret.id;
+        return ret;
+        }
+
+      }
+);
 
 
 module.exports = mongoose.model('Comments', commentSchema);

@@ -10,7 +10,7 @@ router.get('/category/:name',category);
 router.get('/singleArticle/:id',singleArticle);
 router.get('/search',search);
 router.get('/author/:name',author);
-router.get('/singleComment/:id',singleComment);
+router.post('/singleArticle/:id/comment',singleComment);
 
 module.exports=router;
 

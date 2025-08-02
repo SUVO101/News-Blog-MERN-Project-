@@ -29,7 +29,11 @@ const category= async(req,res)=>{
 const singleArticle= async(req,res)=>{
      try {
           const article=await NewsModel.findById(req.params.id).populate('author',{fullname:1}).populate('category',{name:1,slug:1});
-          res.render('single',{article});
+          if(!article){
+               return res.status(400).send({message:'Article not found',error:'Invalid request'});
+          }
+          const comments=await CommentModel.find({article:article._id,status:'approved'});
+          res.render('single',{article,messages: req.flash(),comments});
      } catch (error) {
           res.status(500).send({message:'Server Error',error:error.message});
      }
@@ -64,6 +68,22 @@ const author= async(req,res)=>{
 }
 
 const singleComment= async(req,res)=>{
+     try {
+          const comment=await CommentModel.create({
+               name:req.body.name,
+               email:req.body.email,
+               comment:req.body.comment,
+               article:req.params.id
+          })
+          if(!comment){
+               req.flash('error', 'Comment not added.');
+               return res.redirect('/singleArticle/'+req.params.id);
+          }
+          req.flash('success', 'Comment added successfully.');
+          res.redirect('/singleArticle/'+req.params.id);
+     } catch (error) {
+          res.status(500).send({message:'Server Error',error:error.message});
+     }
      res.render('single');
 }
 

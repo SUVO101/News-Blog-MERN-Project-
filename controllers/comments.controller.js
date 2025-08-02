@@ -1,8 +1,59 @@
 const CommentModel = require('../models/Comments.model');
 const allComment = async (req, res) => {
-   res.render('admin/comments',{role: req.user_role});
+    try {
+            const comments = await CommentModel.find().populate('article',
+                {title:1}
+            ).sort({createdAt:-1});
+            //return res.json(comments);
+            res.render('admin/comments',{comments,messages: req.flash(),role: req.user_role});
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
+   //res.render('admin/comments',{role: req.user_role});
+}
+
+const updateComment = async (req, res) => {
+    try {
+        const comment=await CommentModel.findByIdAndUpdate(
+            {_id:req.query.id},
+            {status:req.query.status});
+        if(!comment){
+            req.flash('error', 'Comment not found.');
+            return res.redirect('/admin/comments');
+        }
+        req.flash('success', 'Comment updated successfully.');
+        return res.redirect('/admin/comments');
+        //res.status(200).send({message:'Comment updated successfully'});
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
+}
+
+const deleteComment = async (req, res) => {
+    try {
+        const comment=await CommentModel.findByIdAndDelete(req.params.id);
+        if(!comment){
+            req.flash('error', 'Comment not found.');
+            return res.redirect('/admin/comments');
+        }
+        req.flash('success', 'Comment deleted successfully.');
+        res.redirect('/admin/comments');
+    } catch (error) {
+        res.status(500).send({message:'Server Error',error:error.message});
+    }
 }
 
 module.exports={
-    allComment
+    allComment,
+    updateComment,
+    deleteComment
 }
+
+
+// multiple populate
+// const comments = await CommentModel.find().populate(
+//                 {
+//                     path: 'article',
+//                     select: 'title content',
+//                     populate: { path: 'category', select: 'name' }
+//                 })

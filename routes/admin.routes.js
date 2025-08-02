@@ -3,7 +3,7 @@ const router=express.Router();
 // user controller
 const { loginPage,adminLogin,logout,allUser,adduserPage,adduser,updateUserPage,updateUser,deleteUser}=require('../controllers/user.controller');
 // comments controller
-const {allComment}=require('../controllers/comments.controller');
+const {allComment,updateComment,deleteComment}=require('../controllers/comments.controller');
 // article controller
 const {allArticle,addArticlePage,addArticle,updateArticlePage,updateArticle,deleteArticle}=require('../controllers/article.controller');
 // category controller
@@ -54,6 +54,8 @@ router.get('/delete-article/:id',isLogin , deleteArticle);
 
 // comments routes
 router.get('/comments', isLogin,allComment);
+router.get('/update-comment', isLogin,updateComment);
+router.get('/delete-comment/:id', isLogin,deleteComment);
 
 // testing flash
 // router.get('/test-flush', (req,res)=>{
