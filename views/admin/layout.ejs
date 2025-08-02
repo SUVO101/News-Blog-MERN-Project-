@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>ADMIN Panel</title>
+    <title>
+      <% if (websiteSettings.website_title) { %>
+        <%= websiteSettings.website_title %>
+      <% }else{ %>
+         Admin Panel
+      <% } %>
+    </title>
     <!-- Bootstrap -->
     <link rel="stylesheet" href="/css/bootstrap.min.css" />
     <!-- Font Awesome Icon -->
@@ -23,7 +29,13 @@
           <div class="row">
               <!-- LOGO -->
               <div class="col-md-2 me-auto">
-                <a href="dashboard.html"><img class="logo" src="/images/news.jpg" alt="Logo"></a>
+                <a href="dashboard.html">
+                    <% if (websiteSettings.website_footer) { %>
+                      <img src="/uploads/<%= websiteSettings.website_logo %>" alt="Logo" style="height: 50px;width: auto;" />
+                    <% }else{ %>
+                      <img src="/images/news.jpg" alt="Logo" />
+                    <% } %>
+                </a>
               </div>
               <!-- /LOGO -->
                 <!-- LOGO-Out -->
@@ -80,7 +92,11 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <span>© Copyright 2025 News | Powered by <a href="http://yahubaba.com/">Yahu Baba</a></span>
+                    <% if (websiteSettings.website_footer) { %>
+                        <%= websiteSettings.website_footer %>
+                    <% }else{ %>
+                        <span>© Copyright 2025 News | Powered by <a href="http://www.yahubaba.com/">Yahu Baba</a></span>
+                    <% } %>
                 </div>
             </div>
         </div>

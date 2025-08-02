@@ -1,4 +1,5 @@
 const NewsModel = require('../models/News.model');
+const WebsiteSettingsModel=require('../models/Settings.model');
 // const CategoryModel = require('../models/Category.model');
 // const UserModel = require('../models/User.model');
 
@@ -39,4 +40,10 @@ const fetchFrontendCategory = async (req, res, next) => {
     next();
 };
 
-module.exports = {fetchFrontendSidebar,fetchFrontendCategory};
+const fetchWebsiteSettings=async(req,res,next)=>{
+    const websiteSettings=await WebsiteSettingsModel.findOne();
+    res.locals.websiteSettings=websiteSettings;
+    next();
+}
+
+module.exports = {fetchFrontendSidebar,fetchFrontendCategory,fetchWebsiteSettings};

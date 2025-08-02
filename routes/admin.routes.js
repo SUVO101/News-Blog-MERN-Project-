@@ -15,8 +15,9 @@ const {dashboard,settings,addSettings}=require('../controllers/adminExtra.contro
 const upload = require('../middlewares/multer.middleware');
 // isLogin middleware
 const isLogin=require('../middlewares/isLogin.middleware');
+const { fetchWebsiteSettings } = require('../middlewares/fetchFrontendSidebar.middleware');
 
-
+router.use(fetchWebsiteSettings);
 
 // login logout routes
 router.get('/', loginPage);
