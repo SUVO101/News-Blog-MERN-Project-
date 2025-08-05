@@ -17,7 +17,8 @@ const allComment = async (req, res) => {
           }
           res.render('admin/comments',{comments,messages: req.flash(),role: req.user_role});
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
+        //res.status(500).send({message:'Server Error',error:error.message});
     }
    //res.render('admin/comments',{role: req.user_role});
 }
@@ -35,7 +36,8 @@ const updateComment = async (req, res) => {
         return res.redirect('/admin/comments');
         //res.status(200).send({message:'Comment updated successfully'});
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        //res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -49,7 +51,8 @@ const deleteComment = async (req, res) => {
         req.flash('success', 'Comment deleted successfully.');
         res.redirect('/admin/comments');
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+       // res.status(500).send({message:'Server Error',error:error.message});
+       res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 

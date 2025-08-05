@@ -66,4 +66,10 @@ router.get('/delete-comment/:id', isLogin,deleteComment);
 //     res.send(req.flash()); 
 // });
 
+// for invalid routes
+router.use((req, res, next) => {
+   res.render('admin/PageNotFound',{layout:false});
+})
+
+
 module.exports=router;

@@ -49,13 +49,19 @@ app.set('layout', 'layout');
 //   next();
 // });
 
+
+
+
+
 // Sample route
 app.use('/', frontendRoutes);
+
 // below is the middle ware for admin layout
 app.use((req, res, next) => {
     res.locals.layout='admin/layout';
     next();
 })
+
 app.use('/admin', adminRoutes);
 
 // Start server

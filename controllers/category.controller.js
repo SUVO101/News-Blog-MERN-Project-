@@ -7,7 +7,8 @@ const allCategory=async(req,res)=>{
          
          res.render('admin/category/',{all_category,messages: req.flash(),role: req.user_role });
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        //res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -27,7 +28,8 @@ const addCategory=async(req,res)=>{
         req.flash('success', 'Category added successfully');
         res.redirect('/admin/categories');
     } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -41,7 +43,8 @@ const updateCategoryPage=async(req,res)=>{
         //res.json(category)
         res.render('admin/category/update',{category,role: req.user_role});
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+       // res.status(500).send({message:'Server Error',error:error.message});
+       res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -59,7 +62,8 @@ const updateCategory=async(req,res)=>{
         req.flash('success', 'Category updated successfully.');
         res.redirect('/admin/categories');
     } catch (error) {
-         res.status(500).send({message:'Server Error',error:error.message});
+        // res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -79,7 +83,8 @@ const deleteCategory=async(req,res)=>{
         req.flash('success', 'Category deleted successfully.');
         res.redirect('/admin/categories');
     } catch (error) {
-         res.status(500).send({message:'Server Error',error:error.message});
+        // res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 

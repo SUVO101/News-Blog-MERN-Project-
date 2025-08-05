@@ -10,7 +10,8 @@ const index= async(req,res)=>{
           //return res.json(allArticles);
           res.render('index',{allArticles});
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
 }
 
@@ -22,7 +23,8 @@ const category= async(req,res)=>{
           //return res.json(allArticles);
           res.render('category',{allArticles,category_name:category.name});
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
 }
 
@@ -35,7 +37,8 @@ const singleArticle= async(req,res)=>{
           const comments=await CommentModel.find({article:article._id,status:'approved'});
           res.render('single',{article,messages: req.flash(),comments});
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+         // res.status(500).send({message:'Server Error',error:error.message});
+         res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
 }
 
@@ -53,7 +56,8 @@ const search= async(req,res)=>{
           //return res.json(allArticles);
           res.render('search',{allArticles,searchTerm});
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
 }
 
@@ -63,7 +67,8 @@ const author= async(req,res)=>{
           //return res.json(allArticles);
           res.render('author',{allArticles,author_name:allArticles[0].author.fullname});
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
 }
 
@@ -82,9 +87,10 @@ const singleComment= async(req,res)=>{
           req.flash('success', 'Comment added successfully.');
           res.redirect('/singleArticle/'+req.params.id);
      } catch (error) {
-          res.status(500).send({message:'Server Error',error:error.message});
+          //res.status(500).send({message:'Server Error',error:error.message});
+          res.render('404',{message:'Server Error',error:error.message,status:500}); 
      }
-     res.render('single');
+     // res.render('single');
 }
 
 module.exports={

@@ -20,7 +20,8 @@ const allArticle = async (req, res) => {
         res.render('admin/articles/index',{articles , messages: req.flash(),role: req.user_role });
         //res.json(articles);
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        // res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -30,7 +31,8 @@ const addArticlePage = async (req, res) => {
         //res.json(category);
         res.render('admin/articles/create',{category,role: req.user_role});
     } catch (error) {
-        res.staus(500).send({message:'Server Error',error:error.message});
+        //res.staus(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -54,7 +56,8 @@ const addArticle = async (req, res) => {
         res.redirect('/admin/articles');
 
     } catch (error) {
-        res.staus(500).send({message:'Server Error',error:error.message});
+       // res.staus(500).send({message:'Server Error',error:error.message});
+       res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -68,7 +71,8 @@ const updateArticlePage = async (req, res) => {
         }
         res.render('admin/articles/update',{article,category,role: req.user_role});
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        //res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
     //res.render('admin/articles/update');
 }
@@ -101,7 +105,8 @@ const updateArticle = async (req, res) => {
         req.flash('success', 'Article updated successfully.');
         res.redirect('/admin/articles');
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        //res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
@@ -123,7 +128,8 @@ const deleteArticle = async (req, res) => {
         req.flash('success', 'Article deleted successfully.');
         res.redirect('/admin/articles');
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+       // res.status(500).send({message:'Server Error',error:error.message});
+       res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 

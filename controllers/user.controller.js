@@ -6,10 +6,11 @@ const NewsModel = require('../models/News.model');
 
 
 const loginPage=async(req,res)=>{
-   res.render('admin/login',{
-       layout:false,
-       messages: req.flash()
-   });
+    if(req.cookies.token) return res.redirect('/admin/dashboard');
+    res.render('admin/login',{
+        layout:false,
+        messages: req.flash()
+    });
 }
 
 const adminLogin=async(req,res)=>{
@@ -39,7 +40,8 @@ const adminLogin=async(req,res)=>{
         // redirect to dashboard page
         res.redirect('/admin/dashboard');
     } catch (error) {
-        res.status(500).send({message:'Server Error',error:error.message});
+        //res.status(500).send({message:'Server Error',error:error.message});
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
     
 }
@@ -51,9 +53,14 @@ const logout=async(req,res)=>{
 
 
 const allUser=async(req,res)=>{
-    const users = await UserModel.find();
-    //res.json(users);
-    res.render('admin/users',{users , messages: req.flash() ,role: req.user_role});
+    try {
+        const users = await UserModel.find();
+        //res.json(users);
+        res.render('admin/users',{users , messages: req.flash() ,role: req.user_role});
+        
+    } catch (error) {
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
+    }
 }
 
 const adduserPage=async(req,res)=>{
@@ -61,19 +68,29 @@ const adduserPage=async(req,res)=>{
 }
 
 const adduser=async(req,res)=>{
-    const user = new UserModel(req.body);
-    await user.save();
-    req.flash('success', 'User added successfully');
-    res.redirect('/admin/users');
+    try {
+        const user = new UserModel(req.body);
+        await user.save();
+        req.flash('success', 'User added successfully');
+        res.redirect('/admin/users');
+        
+    } catch (error) {
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
+    }
 }
 
 const updateUserPage=async(req,res)=>{
-    const user = await UserModel.findById(req.params.id);
-     if(!user){
-        req.flash('error', 'User not found , due to Invalid ID !');
-        return res.redirect('/admin/users');
+    try {
+        const user = await UserModel.findById(req.params.id);
+         if(!user){
+            req.flash('error', 'User not found , due to Invalid ID !');
+            return res.redirect('/admin/users');
+        }
+        res.render('admin/users/update',{user,role: req.user_role});
+        
+    } catch (error) {
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
-    res.render('admin/users/update',{user,role: req.user_role});
 }
 
 const updateUser=async(req,res)=>{
@@ -98,20 +115,25 @@ const updateUser=async(req,res)=>{
 }
 
 const deleteUser=async(req,res)=>{
-    const deleteUser = await UserModel.findById(req.params.id);
-    if(!deleteUser){
-        req.flash('error', 'User not deleted, due to Invalid ID !');
-        return res.redirect('/admin/users');
-    }
-    const user_linked_with_article=await NewsModel.findOne({author:deleteUser._id});
-        if(user_linked_with_article){
-            req.flash('error', 'User not deleted, due to article linked with this user.');
-            return res.redirect('/admin/users');
-        }
-    await deleteUser.deleteOne();
-   // res.redirect('/admin/users',{message:'User deleted successfully'});
-   req.flash('success', 'User deleted successfully');
-   res.redirect('/admin/users');
+    try {
+       const deleteUser = await UserModel.findById(req.params.id);
+       if(!deleteUser){
+           req.flash('error', 'User not deleted, due to Invalid ID !');
+           return res.redirect('/admin/users');
+       }
+       const user_linked_with_article=await NewsModel.findOne({author:deleteUser._id});
+           if(user_linked_with_article){
+               req.flash('error', 'User not deleted, due to article linked with this user.');
+               return res.redirect('/admin/users');
+           }
+       await deleteUser.deleteOne();
+      // res.redirect('/admin/users',{message:'User deleted successfully'});
+      req.flash('success', 'User deleted successfully');
+      res.redirect('/admin/users');
+    
+   } catch (error) {
+    res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
+   }
 
 }
 

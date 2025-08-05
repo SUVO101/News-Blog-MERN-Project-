@@ -12,6 +12,11 @@ router.get('/search',search);
 router.get('/author/:name',author);
 router.post('/singleArticle/:id/comment',singleComment);
 
+router.use((req, res, next) => {
+    if(req.url.startsWith('/admin')) return next();
+   res.render('PageNotFound',{layout:false});
+})
+
 module.exports=router;
 
 // ------------------------- my observation ------------------------

@@ -8,6 +8,7 @@ const commentModel=require('../models/Comments.model');
 const dashboard=async(req,res)=>{
     try {
         if(req.user_role!=='admin'){
+            // for user
             const countPost=await NewsModel.countDocuments({author:req.user_id});
             const countCategory=await CategoryModel.countDocuments();
 
@@ -15,8 +16,9 @@ const dashboard=async(req,res)=>{
             const pending_comments=await commentModel.find({article:{$in:all_news.map(article=>article._id)},status:'pending'});
             //res.json(pending_comments.length);
 
-          return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,fullname: req.user_fullname,countComment:pending_comments.length});
+         return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,fullname: req.user_fullname,countComment:pending_comments.length});
         }else{
+            // for admin
             const countUser=await UserModel.countDocuments();
             const countPost=await NewsModel.countDocuments();
             const countCategory=await CategoryModel.countDocuments();
@@ -27,14 +29,20 @@ const dashboard=async(req,res)=>{
         //res.json({countUser,countPost,countCategory});
         //res.render('admin/dashboard',{role: req.user_role});
     } catch (error) {
-       res.status(500).send({message:'Server Error',error:error.message}); 
+       //res.status(500).send({message:'Server Error',error:error.message,status:500});
+       res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role}); 
     }
 }
 
 const settings=async(req,res)=>{
-    const settings=await settingsModel.findOne();
-    //return res.json(settings);
-    res.render('admin/settings',{settings,role: req.user_role,messages: req.flash()});
+    try {
+        const settings=await settingsModel.findOne();
+        //return res.json(settings);
+        res.render('admin/settings',{settings,role: req.user_role,messages: req.flash()});
+        
+    } catch (error) {
+        res.render('admin/404',{message:'Server Error',error:error.message,status:500,role: req.user_role});
+    }
 }
 
 const addSettings=async(req,res)=>{
