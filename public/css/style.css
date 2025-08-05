@@ -3,6 +3,8 @@
 :root{
 --main-color: #1E90FF;
 --secondary-color: #333;
+--color1:rgb(9, 81, 129);
+--color2:rgb(112, 192, 238);
 }
 
 body{
@@ -54,7 +56,7 @@ img.logo{
 }
 
 #header-admin{
-  background-color: var(--main-color);
+  background-color: var(--color1);
   padding: 15px 0;
 }
 
@@ -75,7 +77,8 @@ img.logo{
 }
 
 #admin-menubar{
-  background-color: #0A58CA;
+  /* background-color: #0A58CA; */
+  background-color: var(--color2);
 }
 #admin-menubar .admin-menu{
   font-size: 0;
@@ -525,7 +528,7 @@ border: 3px solid var(--main-color);
   color: #fff;
   padding:15px 0;
   text-align:center;
-  background-color:var(--main-color);
+  background-color:var(--color1);
 }
 
 #footer  a{

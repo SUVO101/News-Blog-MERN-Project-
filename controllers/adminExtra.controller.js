@@ -3,18 +3,25 @@ const fs=require('fs');
 const NewsModel=require('../models/News.model');
 const UserModel=require('../models/User.model');
 const CategoryModel=require('../models/Category.model');
+const commentModel=require('../models/Comments.model');
 
 const dashboard=async(req,res)=>{
     try {
         if(req.user_role!=='admin'){
             const countPost=await NewsModel.countDocuments({author:req.user_id});
             const countCategory=await CategoryModel.countDocuments();
-            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,fullname: req.user_fullname});
+
+            const all_news=await NewsModel.find({author:req.user_id},{_id:1});
+            const pending_comments=await commentModel.find({article:{$in:all_news.map(article=>article._id)},status:'pending'});
+            //res.json(pending_comments.length);
+
+          return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,fullname: req.user_fullname,countComment:pending_comments.length});
         }else{
             const countUser=await UserModel.countDocuments();
             const countPost=await NewsModel.countDocuments();
             const countCategory=await CategoryModel.countDocuments();
-            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,countUser,fullname: req.user_fullname});
+            const countComment=await commentModel.countDocuments({status: 'pending'});
+            return res.render('admin/dashboard',{role: req.user_role,countPost,countCategory,countUser,countComment,fullname: req.user_fullname});
         }
         
         //res.json({countUser,countPost,countCategory});
